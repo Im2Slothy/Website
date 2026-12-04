@@ -1,0 +1,57 @@
+name: Refresh CS2 skin prices
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cs2-market-refresh
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.CS2_API_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Calculate the metadata refresh window
+        id: metadata-window
+        env:
+          REFRESH_HOURS: ${{ vars.CS2_METADATA_HOURS || '24' }}
+        run: |
+          if [[ ! "$REFRESH_HOURS" =~ ^[1-9][0-9]{0,2}$ ]]; then
+            echo 'CS2_METADATA_HOURS must be a positive integer between 1 and 999.'
+            exit 1
+          fi
+          printf 'window=%s\n' "$(( $(date -u +%s) / (REFRESH_HOURS * 3600) ))" >> "$GITHUB_OUTPUT"
+      - name: Restore metadata for this window
+        id: metadata
+        uses: actions/cache@v4
+        with:
+          path: .market/skins.json
+          key: cs2-metadata-v1-${{ vars.CS2_METADATA_HOURS || '24' }}h-${{ steps.metadata-window.outputs.window }}
+      - name: Download metadata
+        if: steps.metadata.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p .market
+          curl --fail --silent --show-error --retry 3 --max-time 90 \
+            https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins_not_grouped.json \
+            -o .market/skins.json
+          node -e 'const skins = require("./.market/skins.json"); if (!Array.isArray(skins) || skins.length < 10000) process.exit(1)'
+      - name: Publish verified snapshot
+        env:
+          CS2_API_URL: ${{ vars.CS2_API_URL }}
+          SYNC_TOKEN: ${{ secrets.CS2_SYNC_TOKEN }}
+          METADATA_FILE: .market/skins.json
+        run: node cs2-backend/scripts/sync.mjs

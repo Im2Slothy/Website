@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="Test your Counter-Strike skin knowledge in a free Higher or Lower game with current marketplace prices and global leaderboards.">
+  <link rel="canonical" href="https://im2slothy.com/cs2/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CS2 Higher or Lower">
+  <meta property="og:description" content="Two skins. One price. How long can you keep your streak alive?">
+  <meta property="og:url" content="https://im2slothy.com/cs2/">
+  <meta property="og:image" content="https://im2slothy.com/cs2/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/slothfoot.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="game.css">
+  <title>CS2 Higher or Lower – Counter-Strike Skin Price Guessing Game</title>
+  <script type="module" src="game.mjs"></script>
+</head>
+<body data-page="home">
+<header class="site-bar">
+  <a class="brand" href=".."><img src="../img/slothfoot.png" width="28" height="28" alt=""> Slothy</a>
+  <nav aria-label="Game navigation"><a href="./">CS2 Home</a><a href="leaderboards/">Leaderboards</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">COUNTER-STRIKE 2 / SKIN PRICES</p>
+      <h1>Higher<br><span>or Lower?</span></h1>
+      <p class="intro">Two skins. One price. Guess which one costs more and see how long you can keep your streak alive.</p>
+      <div class="actions">
+        <a class="button primary" href="play/?mode=classic&amp;new=1">Play Game <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="leaderboards/">Leaderboards</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-skin asiimov">
+        <img alt="AK-47 Asiimov" width="512" height="384" src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwlcK3wiFO0POlPPNSIeOaB2qf19F7teVgWiT9x01x623cmd2rcXKQbw4oA8dzReEK5EK6kNO2NOO04FeIjYJCmyr4jzQJsHiu1I77Gg/512fx384f">
+        <span>AK-47 <strong>ASIIMOV</strong></span>
+      </div>
+      <div class="hero-skin dragon">
+        <img alt="AWP Dragon Lore" width="512" height="384" src="https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGIGz3UqlXOLrxM-vMGmW8VNxu5Dx60noTyLwiYbf_jdk4veqYaF7IfysCnWRxuF4j-B-Xxa_nBovp3Pdwtj9cC_GaAd0DZdwQu9fuhS4kNy0NePntVTbjYpCyyT_3CgY5i9j_a9cBkcCWUKV/512fx384f">
+        <span>AWP <strong>DRAGON LORE</strong></span>
+      </div>
+    </div>
+  </section>
+  <dl class="market-strip">
+    <div><dt>CLASSIC BEST</dt><dd id="home-best">–</dd></div>
+    <div><dt>ELIGIBLE SKINS</dt><dd id="skin-count">–</dd></div>
+    <div><dt>LAST SYNC</dt><dd id="market-updated">Checking…</dd></div>
+  </dl>
+  <p class="message market-notice" id="market-notice" aria-live="polite" hidden></p>
+  <section class="modes" aria-labelledby="modes-title">
+    <h2 id="modes-title">Choose a mode</h2>
+    <div class="mode-grid">
+      <a href="play/?mode=classic&amp;new=1"><strong>Classic</strong><span>One miss ends the streak.</span></a>
+      <a href="play/?mode=clock&amp;new=1"><strong>Beat the Clock</strong><span>Build a streak in 60 seconds.</span></a>
+      <a href="play/?mode=special&amp;new=1"><strong>Knives &amp; Gloves</strong><span>Compare rare special items.</span></a>
+      <a href="play/?mode=daily&amp;new=1"><strong>Daily Challenge</strong><span>Same lineup for everyone. Resets at midnight UTC.</span></a>
+    </div>
+  </section>
+  <footer class="game-footer">
+    <p>Prices use the lowest available USD listing on Skinport. Market prices fluctuate and are for entertainment.</p>
+    <p><a href="https://skinport.com/">Skinport</a> · <a href="https://github.com/ByMykel/CSGO-API">Skin metadata from ByMykel</a> · Item imagery © Valve and respective creators. Unaffiliated with Valve, Counter-Strike, or Skinport.</p>
+  </footer>
+</main>
+<noscript><p class="message">Enable JavaScript to play and view live leaderboards.</p></noscript>
+</body>
+</html>
