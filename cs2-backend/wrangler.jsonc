@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "slothy-cs2",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "cs2-api.im2slothy.com", "custom_domain": true }],
+  "vars": { "SITE_ORIGIN": "https://im2slothy.com", "MIN_SKINS": "200" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "slothy-cs2",
+    "database_id": "a805e569-c860-4525-b729-880bcc7c8501"
+  }]
+}

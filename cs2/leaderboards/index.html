@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  
+  <link rel="icon" href="../../img/slothfoot.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../game.css">
+  <title>CS2 Higher or Lower Leaderboards | Slothy</title>
+  <script type="module" src="../game.mjs"></script>
+</head>
+<body data-page="leaderboards">
+<header class="site-bar">
+  <a class="brand" href="../.."><img src="../../img/slothfoot.png" width="28" height="28" alt=""> Slothy</a>
+  <nav aria-label="Game navigation"><a href="../">CS2 Home</a><a href="../leaderboards/">Leaderboards</a></nav>
+</header>
+<main class="leaderboard">
+  <p class="kicker">COUNTER-STRIKE 2 / GLOBAL RANKINGS</p>
+  <h1>Leaderboards</h1>
+  <div class="board-filters">
+    <label>Mode
+      <select id="board-mode">
+        <option value="classic">Classic</option><option value="clock">Beat the Clock</option>
+        <option value="special">Knives &amp; Gloves</option><option value="daily">Daily Challenge</option>
+      </select>
+    </label>
+    <label>Period
+      <select id="board-period">
+        <option value="day">Daily</option><option value="week">Weekly</option>
+        <option value="month">Monthly</option><option value="all">All Time</option>
+      </select>
+    </label>
+  </div>
+  <p class="message" id="board-status" role="status">Loading rankings…</p>
+  <p id="board-personal" class="board-personal" hidden></p>
+  <table id="ranking" hidden>
+    <caption class="sr-only">Verified scores</caption>
+    <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Score</th><th scope="col">Date (UTC)</th></tr></thead>
+    <tbody id="ranking-body"></tbody>
+  </table>
+  <div class="actions pagination" id="board-pages" hidden>
+    <button type="button" class="button secondary" id="board-prev">Previous</button>
+    <span id="board-page"></span>
+    <button type="button" class="button secondary" id="board-next">Next</button>
+  </div>
+  <a class="button primary" id="board-play" href="../play/?mode=classic">Play Game</a>
+</main>
+<noscript><p class="message">Enable JavaScript to play and view live leaderboards.</p></noscript>
+</body>
+</html>

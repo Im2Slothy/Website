@@ -1,0 +1,4 @@
+# Use a unique random value. Configure production with wrangler secret put SYNC_TOKEN.
+SYNC_TOKEN=replace-with-a-local-test-token
+# Use the exact URL of your local static site.
+SITE_ORIGIN=http://localhost:8788

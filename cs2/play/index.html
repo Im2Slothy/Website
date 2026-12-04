@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../img/slothfoot.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../game.css">
+  <title>Play CS2 Higher or Lower | Slothy</title>
+  <script type="module" src="../game.mjs"></script>
+</head>
+<body data-page="play">
+<header class="site-bar">
+  <a class="brand" href="../.."><img src="../../img/slothfoot.png" width="28" height="28" alt=""> Slothy</a>
+  <nav aria-label="Game navigation"><a href="../">CS2 Home</a><a href="../leaderboards/">Leaderboards</a></nav>
+</header>
+<main class="play-main">
+  <section class="play-status" id="play-status" aria-label="Game status" hidden>
+    <div><span class="kicker" id="mode-name">Classic</span><small id="ranked-label"></small></div>
+    <div class="play-score"><span>STREAK <strong id="streak">0</strong></span><span>BEST <strong id="play-best">0</strong></span><span id="timer" hidden>TIME <strong id="time-left">60</strong></span></div>
+    <button type="button" class="quiet" id="pause">Menu</button>
+  </section>
+  <p class="message inline-status" id="play-message" role="status">Loading game…</p>
+  <button type="button" class="button secondary retry" id="retry-game" hidden>Try again</button>
+  <p class="sr-only" id="round-announcement" aria-live="polite" aria-atomic="true"></p>
+  <div class="comparison" id="comparison" hidden></div>
+  <section class="results" id="results" hidden aria-labelledby="results-title">
+    <p class="kicker" id="result-mode"></p>
+    <h1 id="results-title" tabindex="-1">Game over</h1>
+    <p id="result-message"></p>
+    <div class="result-score"><div><span>FINAL STREAK</span><strong id="final-score">0</strong></div><div><span id="best-label">PERSONAL BEST</span><strong id="final-best">0</strong></div></div>
+    <p class="last-result" id="last-result" hidden></p>
+    <div class="actions">
+      <button type="button" class="button primary" id="replay">Play Again</button>
+      <a class="button secondary" id="view-board" href="../leaderboards/">View Leaderboard</a>
+      <button type="button" class="button secondary" id="share">Share Score</button>
+      <a class="quiet" href="../">Return to Menu</a>
+    </div>
+    <form id="submit-score" hidden>
+      <label for="display-name">Public display name</label>
+      <input id="display-name" name="display-name" minlength="2" maxlength="20" required autocomplete="nickname">
+      <button type="submit" class="button secondary">Publish score</button>
+    </form>
+    <p class="message" id="result-status" role="status" hidden></p>
+  </section>
+  <p class="market-note" id="play-market"></p>
+  <dialog id="menu-dialog">
+    <form method="dialog">
+      <h2>Return to menu?</h2>
+      <p>This ends the current run. <span id="menu-clock" hidden>The clock keeps running while this menu is open.</span></p>
+      <div class="actions">
+        <button class="button primary" value="continue">Keep playing</button>
+        <button class="button secondary" value="leave">End run</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+<noscript><p class="message">Enable JavaScript to play and view live leaderboards.</p></noscript>
+</body>
+</html>
