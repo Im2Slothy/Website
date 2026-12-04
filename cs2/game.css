@@ -91,7 +91,7 @@ h1, h2, .mode-grid strong {
 .asiimov { --glow: #8b451c88; }
 .dragon { --glow: #80682089; margin-top: -28px; margin-bottom: 28px; }
 .market-strip {
-  display: grid; grid-template-columns: 1fr 1fr 1.5fr; border-block: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 1.5fr; border-block: 1px solid var(--line);
   background: #111418; padding: 0 max(4vw, calc((100vw - 1214px)/2)); margin: 0;
 }
 .market-strip > div { padding: 16px; min-width: 0; border-inline-start: 1px solid var(--line); }

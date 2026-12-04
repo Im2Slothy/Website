@@ -70,7 +70,6 @@ async function home() {
   api('/stats').then(profile => { $('home-best').textContent = profile.best.classic ?? 0; }).catch(() => {});
   try {
     const status = await api('/status');
-    $('skin-count').textContent = status.count ?? '–';
     $('market-updated').textContent = status.synced ? dateTime.format(status.synced) + ' UTC' : 'Pending';
     notice('market-notice', statusNotice(status));
   } catch (error) {
