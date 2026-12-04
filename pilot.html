@@ -1,53 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" type="image/x-icon" href="img/sloth.png"/>
-    <title>Pilot: Space Combat</title>
-    <link rel="stylesheet" href="pilot.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="landing-page">
-      <h1>Pilot: Space Combat</h1>
-      <input type="text" id="player-name" placeholder="Enter your name" maxlength="12">
-      <p>WASD strafe, Space/C vertical, mouse flight, MB1 fire, Shift boost, Q/E roll, V camera, R respawn.</p>
-      <button id="share-x-btn">Share on X</button>
-      <button id="play-button">PLAY</button>
-      <button id="main-website-btn" onclick="window.location.href='index.html'">Main Website</button>
-    </div>
-    <div id="cockpit-vignette"></div>
-    <canvas id="minimap" width="200" height="200"></canvas>
-    <canvas id="crosshair" width="300" height="300"></canvas>
-    <div id="killfeed"></div>
-    <div id="ui-panel">
-      <div class="hud-label">Hull Integrity</div>
-      <div id="health-bar"><div id="health-fill"></div></div>
-      <div class="hud-grid">
-        <p id="ammo">Shots: 0</p>
-        <p id="kills">Kills: 0</p>
-        <p id="speed">Speed: 0</p>
-        <p id="target-status">Target: none</p>
-      </div>
-      <p id="pilot-name">Player</p>
-    </div>
-    <div id="game-over" class="hidden">
-      <h1>Game Over</h1>
-      <button id="play-again">Play Again</button>
-    </div>
-    <audio id="shoot-sound" src="https://cdn.pixabay.com/audio/2023/01/10/audio_7e4d2b2b-6f4d-4f4d-9f4d-2b2b6f4d9f4d.mp3" crossOrigin="anonymous"></audio>
-    <audio id="explosion-sound" src="https://cdn.pixabay.com/audio/2023/01/10/audio_7e4d2b2b-6f4d-4f4d-9f4d-2b2b6f4d9f4d.mp3" crossOrigin="anonymous"></audio>
-    <audio id="hit-sound" src="https://cdn.pixabay.com/audio/2023/01/10/audio_7e4d2b2b-6f4d-4f4d-9f4d-2b2b6f4d9f4d.mp3" crossOrigin="anonymous"></audio>
-    <audio id="death-sound" src="https://cdn.pixabay.com/audio/2023/01/10/audio_7e4d2b2b-6f4d-4f4d-9f4d-2b2b6f4d9f4d.mp3" crossOrigin="anonymous"></audio>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e16">
+  <meta name="description" content="Fly a six-axis interceptor through the Breakwater asteroid belt in Slothy’s browser space combat game.">
+  <title>Pilot: Breakwater | Slothy</title>
+  <link rel="icon" href="img/slothfoot.png">
+  <link rel="stylesheet" href="pilot.css">
+  <script type="module" src="pilot.js"></script>
+</head>
+<body>
+  <main id="sim" aria-label="Pilot: Breakwater space combat">
+    <canvas id="world" aria-label="3D flight view"></canvas>
+    <canvas id="instruments" aria-hidden="true"></canvas>
+    <div id="canopy" aria-hidden="true"></div>
 
-    <!-- Three.js core library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <!-- FontLoader as a regular script (not module) -->
-    <script src="https://unpkg.com/three@0.134.0/examples/js/loaders/FontLoader.js"></script>
-    <!-- PeerJS -->
-    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
-    <!-- Your game script -->
-    <script src="pilot.js"></script>
-  </body>
+    <section id="briefing" class="screen">
+      <header class="brief-header"><a class="brand" href="./"><img src="img/slothfoot.png" alt="" width="25" height="25"> Slothy</a><span>Flight operations</span></header>
+      <div class="brief-grid">
+        <div class="brief-main">
+          <p class="overline">Pilot / Orbital interception</p>
+          <h1>PILOT<span>BREAKWATER</span></h1>
+          <p class="lede">Fly an interceptor through a shattered orbital belt. Flip into a drift, track your lead, and get home with your hull intact.</p>
+          <div class="actions">
+            <button class="action primary" type="button" id="launch" disabled>Launch Patrol <span aria-hidden="true">↗</span></button>
+            <button class="action" type="button" id="practice" disabled>Flight Range</button>
+          </div>
+          <p id="load-status" role="status">Starting flight systems…</p>
+        </div>
+        <p class="sector"><span>BREAKWATER BELT</span> Kepler Relay / Inner approach</p>
+      </div>
+      <details id="brief-controls"><summary>Flight controls</summary><div class="control-list">
+        <p><kbd>W</kbd> <kbd>S</kbd> Thrust / reverse · <kbd>A</kbd> <kbd>D</kbd> Strafe · <kbd>Space</kbd> <kbd>Ctrl</kbd> Rise / sink</p>
+        <p>Mouse or arrow keys Aim · <kbd>Q</kbd> <kbd>E</kbd> Roll · <kbd>Shift</kbd> Boost · <kbd>X</kbd> Space brake</p>
+        <p><kbd>C</kbd> Flight assist · <kbd>B</kbd> Transit mode · Wheel Speed limiter · <kbd>Z</kbd> Center stick</p>
+        <p>Click or <kbd>J</kbd> Fire · <kbd>T</kbd> Select target · <kbd>F</kbd> Launch missile on lock · <kbd>V</kbd> Camera</p>
+        <p><kbd>1</kbd> Balanced · <kbd>2</kbd> Engines · <kbd>3</kbd> Weapons · <kbd>4</kbd> Shields · <kbd>P</kbd> Pause</p>
+      </div></details>
+    </section>
+    <section id="hud" hidden aria-label="Flight instruments">
+      <div class="hud-top"><span id="objective">PATROL / WAVE 1</span><span id="envelope">INTERCEPT <i>·</i> COUPLED</span><button type="button" id="open-pause" class="tactical">Pause <kbd>P</kbd></button></div>
+      <div class="readout velocity"><span>VELOCITY</span><strong id="speed">000</strong><small>M/S <b id="limiter">/ 228</b></small></div>
+      <div id="contact" class="readout contact"><span>NO TARGET</span><strong>—</strong><small>PRESS T TO SELECT</small></div>
+      <p id="callout" role="status" class="callout"></p>
+      <div class="systems">
+        <div><label for="shield">SHIELD <b id="shield-text">100</b></label><meter id="shield" min="0" max="100" value="100"></meter></div>
+        <div><label for="hull">HULL <b id="hull-text">100</b></label><meter id="hull" min="0" max="100" value="100"></meter></div>
+        <div><label for="boost">BOOST <b id="boost-text">100</b></label><meter id="boost" min="0" max="100" value="100"></meter></div>
+        <div><label for="heat">HEAT <b id="heat-text">0</b></label><meter id="heat" min="0" max="100" value="0"></meter></div>
+        <p class="loadout"><span id="power">BALANCED POWER</span><span id="missiles">4 MISSILES</span></p>
+      </div>
+      <div id="touch-controls" aria-label="Touch flight controls">
+        <div class="touch-stick" id="thrust-pad" role="group" aria-label="Thrust and strafe">THRUST</div>
+        <div class="touch-stick" id="look-pad" role="group" aria-label="Aim">AIM</div>
+        <div class="touch-buttons">
+          <button data-key="Space" type="button">Rise</button><button data-key="ControlLeft" type="button">Sink</button>
+          <button data-key="KeyQ" type="button">Roll L</button><button data-key="KeyE" type="button">Roll R</button>
+          <button data-key="ShiftLeft" type="button">Boost</button><button data-key="KeyX" type="button">Brake</button>
+          <button data-key="KeyT" type="button">Target</button><button data-key="KeyC" type="button">Assist</button>
+          <button data-key="KeyF" type="button">Missile</button><button data-key="KeyJ" type="button" class="fire-touch">Fire</button>
+        </div>
+      </div>
+    </section>
+    <section id="pause" class="overlay" hidden aria-labelledby="pause-title">
+      <div class="overlay-card">
+        <p class="overline">BREAKWATER FLIGHT CONTROL</p><h2 id="pause-title">Flight paused</h2>
+        <div class="actions"><button type="button" id="resume" class="action primary">Resume</button><button type="button" id="pause-restart" class="action">Restart</button></div>
+        <div class="preferences">
+          <label>Mouse sensitivity <input id="sensitivity" type="range" min=".45" max="1.8" step=".05" value="1"></label>
+          <label><input type="checkbox" id="invert"> Invert pitch</label>
+          <label><input type="checkbox" id="mute"> Mute audio</label>
+        </div>
+        <p>Mouse or arrows aim. <kbd>C</kbd> toggles flight assist. <kbd>X</kbd> brakes in either mode.</p>
+        <button type="button" id="return-briefing" class="text-button">Back to briefing</button>
+      </div>
+    </section>
+    <section id="debrief" class="overlay" hidden aria-labelledby="debrief-title">
+      <div class="overlay-card">
+        <p class="overline">PATROL DEBRIEF</p><h2 id="debrief-title">Interceptor lost</h2>
+        <p id="debrief-stats"></p>
+        <div class="actions"><button type="button" class="action primary" id="relaunch">Launch again</button><button type="button" class="action" id="debrief-back">Briefing</button></div>
+      </div>
+    </section>
+    <noscript>Pilot requires JavaScript and WebGL.</noscript>
+  </main>
+</body>
 </html>
