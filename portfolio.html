@@ -1,132 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="shortcut icon" type="image/x-icon" href="https://im2slothy.github.io/Website/img/slothfoot.png"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slothy | Portfolio</title>
-    <script src="https://use.fontawesome.com/releases/v5.0.8/js/all.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="portfolio.css">
+  <meta charset="UTF-8">
+  <style>@view-transition { navigation: auto }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chris Bennett / Im2Slothy — Portfolio</title>
+  <link rel="icon" href="img/slothfoot.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="music.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="experience.js"></script>
+  <script defer src="music.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="nav-container">
-                <a class="nav-logo" href="index.html">Slothy</a>
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="portfolio.html">Portfolio</a></li>
-                    <li><a href="pilot.html">Pilot: Space Combat</a></li>
-                <li><a href="./cs2/">CS2 Higher or Lower</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
-    <main>
-        <section class="portfolio-hero">
-            <p class="eyebrow">Selected work</p>
-            <h1>Projects with real users, real communities, and real maintenance.</h1>
-            <p>A focused look at the bots, server work, tools, and web projects I have built or actively support.</p>
-        </section>
-        <section class="portfolio">
-            <article class="portfolio-card featured" data-aos="fade-up">
-                <div class="card-content">
-                    <div class="card-image">
-                        <img src="./img/fallout_bot_logo.png" alt="Fallout Bot">
-                    </div>
-                    <p class="project-rank">01 / Verified Discord Bot</p>
-                    <h2>Vault-Tec Assistant</h2>
-                    <p>Fallout-themed RPG bot serving 85,000+ users across 750+ servers. It includes player progression, health and resource systems, expeditions, minigames, secure trading, and 24/7 Fallout radio. Built with Python, discord.py, and SQLite with an emphasis on reliability at scale.</p>
-                    <div class="card-buttons">
-                        <a href="https://discord.com/oauth2/authorize?client_id=1107428963246166026" class="button">Invite</a>
-                        <a href="https://discord.gg/mwgwWNcKVs" class="button secondary">Support</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="portfolio-card featured" data-aos="fade-up" data-aos-delay="100">
-                <div class="card-content">
-                    <div class="card-image">
-                        <img src="./img/mwrp.png" alt="Midwest Roleplay">
-                    </div>
-                    <p class="project-rank">02 / FiveM Development</p>
-                    <h2>Midwest Roleplay Developer</h2>
-                    <p>Developer for Midwest Roleplay, a FiveM roleplay community with 500+ members. I fix production bugs, build and maintain Lua/JavaScript scripts, support server systems, and work with Git-based workflows and common FiveM development tools. The role involves real production responsibility: improving stability, shipping features, and supporting a live player community.</p>
-                    <div class="card-buttons">
-                        <a href="https://midwestrp.net/" class="button">Website</a>
-                        <a href="https://gitlab.com/Im2Slothy" class="button secondary">GitLab</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="portfolio-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="card-content">
-                    <div class="card-image">
-                        <img src="https://play-lh.googleusercontent.com/cvcQMYwlebh23KkUjShTZ4nzq1ubapxjOAjA5cdL41kdfOWKjfR7kgp0DOilfAnxTa8" alt="Talking Ben">
-                    </div>
-                    <p class="project-rank">03 / Verified Discord Bot</p>
-                    <h2>Talking Ben</h2>
-                    <p>Discord verified bot originally built in 2022 that grew into a live project across 530+ servers and 35,000+ users. It supports slash commands and reflects my early experience shipping software that people actually use.</p>
-                    <div class="card-buttons">
-                        <a href="https://discord.com/api/oauth2/authorize?client_id=954461518718709770&permissions=277025770560&scope=bot" class="button">Invite</a>
-                        <a href="https://discord.gg/DcdfXdSp7d" class="button secondary">Support</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="portfolio-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="card-content">
-                    <div class="card-image">
-                        <img src="./img/vatsim.jpg" alt="VATSIM Notifications">
-                    </div>
-                    <p class="project-rank">04 / Aviation Discord Tool</p>
-                    <h2>VATSIM Notifications</h2>
-                    <p>Discord bot that monitors the VATSIM network and sends server alerts when selected air traffic control positions come online. It supports airport-based notification setup and helps flight sim communities stay aware of live coverage.</p>
-                    <div class="card-buttons">
-                        <a href="https://discord.com/oauth2/authorize?client_id=1396856935541903503" class="button">Invite</a>
-                        <a href="https://discord.gg/mwgwWNcKVs" class="button secondary">Support</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="portfolio-card" data-aos="fade-up" data-aos-delay="400">
-                <div class="card-content">
-                    <div class="card-image">
-                        <img src="./img/lopey.png" alt="Lopey.TV">
-                    </div>
-                    <p class="project-rank">05 / Web Platform</p>
-                    <h2>Lopey.TV</h2>
-                    <p>Omegle-inspired web platform built with HTML, CSS, and JavaScript. The project focused on instant text and video chat flows, frontend polish, and collaboration with another developer.</p>
-                    <div class="card-buttons">
-                        <a href="https://lopey.tv" class="button">Visit</a>
-                    </div>
-                </div>
-            </article>
-        </section>
-    </main>
-    <footer>
-        <div class="footer-content">
-            <div class="contact-info">
-                <h4>Contact</h4>
-                <p>Im2Slothy#0</p>
-                <p><a href="https://discord.gg/nfg2rhjPuu">Discord Server</a></p>
-            </div>
-            <div class="footer-hours">
-                <h4>Availability</h4>
-                <p>Mon-Fri: 5pm - 10pm</p>
-                <p>Sat: 10am - 4pm</p>
-                <p>Sun: Unavailable</p>
-            </div>
-            <div class="footer-logo">
-                <h2>Stay Slothy!</h2>
-            </div>
+  <header>
+    <a class="brand" href="index.html" aria-label="Im2Slothy home"><img src="img/sloth.png" alt="">Im2Slothy</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#games">Games</a>
+      <a href="mailto:chris@im2slothy.com">Contact</a>
+      <div class="player">
+        <button id="musicToggle" type="button" aria-label="Play Donkey Kong music" title="Play Donkey Kong music">
+          <svg aria-hidden="true" viewBox="0 0 28 24" width="28" height="24">
+            <path d="M2 10v4 M8 5v14 M14 2v20 M20 7v10 M26 10v4"/>
+          </svg>
+        </button>
+        <div class="level"><input aria-label="Music volume" type="range" id="volumeSlider" min="0" max="1" step=".01" value=".18"></div>
+      </div>
+    </nav>
+  </header>
+  <main class="portfolio">
+    <div class="heading">
+      <h1>My work<span>.</span></h1>
+      <div><a href="#experience">Experience ↓</a> &nbsp; <a href="https://www.linkedin.com/in/chrisbennetttech/">LinkedIn ↗</a></div>
+    </div>
+    <section class="featured" aria-label="Featured software">
+      <article>
+        <div class="art radio">
+          <img src="img/fallout_bot_logo.png" alt="">
         </div>
-        <div class="copyright">
-            <p>&copy; 2026 Slothy. All rights reserved.</p>
+        <h2>Vault-Tec Assistant</h2>
+        <p>I built a Fallout RPG in Python for <strong>90,000 users</strong> across <strong>900+ Discord servers</strong>. Tune in to the radio halfway through a song and you’ll hear the same verse as everyone else.</p>
+        <div><a href="https://discord.com/oauth2/authorize?client_id=1107428963246166026">Invite the bot ↗</a>
+        <a href="https://discord.gg/mwgwWNcKVs">Support ↗</a></div>
+      </article>
+      <article>
+        <div class="art city">
+          <video muted loop autoplay playsinline poster="img/ls-reality.jpg" aria-label="LS Reality RP">
+            <source media="(prefers-reduced-motion: no-preference)" src="img/ls-reality.mp4" type="video/mp4">
+          </video>
         </div>
-    </footer>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>AOS.init();</script>
+        <h2>LS Reality RP</h2>
+        <p>Our small FiveM team builds for <strong>13,000+ members</strong>. Hundreds play each night using our custom framework, where I built the in-car voice assistant, CCTV and multiplayer games.</p>
+        <a href="https://lsreality.com/">Visit LS Reality ↗</a>
+      </article>
+    </section>
+    <section id="experience">
+      <h2>Experience<span>.</span></h2>
+      <p>I'm a senior at Illinois State University studying Computer Information Systems with a minor in Computer Science.</p>
+      <div class="timeline">
+        <article>
+          <p class="role">Aug 2025 – present</p>
+          <div>
+            <h3>Hardware Technician</h3>
+            <strong>TechZone at Illinois State</strong>
+            <p>I started at the walk-up counter providing Tier 1 support to students, faculty, staff and community members. I helped with everything from Wi-Fi connections to email setup on Windows, macOS and mobile devices.</p>
+            <p>I now work at the repair bench, where I diagnose hardware faults, take laptops apart, repair and reassemble them, and document recurring problems for the team.</p>
+          </div>
+        </article>
+        <article>
+          <p class="role">Seasonal</p>
+          <div>
+            <h3>Ice Rink Manager</h3>
+            <strong>Evergreen Park &amp; Recreation District</strong>
+            <p>I started as a skate guard and instructor. I still help skaters on the ice, and now I also manage the register, handle cash, resolve customer issues and resurface the ice with the Zamboni.</p>
+          </div>
+        </article>
+        <article>
+          <p class="role">Summer 2026</p>
+          <div>
+            <h3>System Administration Intern</h3>
+            <strong>Evergreen Park Community High School District 231</strong>
+            <p>I returned to the district as a system administration intern and helped configure, tag and deploy 200+ iPads for incoming freshmen. I also worked with Active Directory to manage users and devices.</p>
+          </div>
+        </article>
+        <article>
+          <p class="role">2025 internship</p>
+          <div>
+            <h3>IT Intern</h3>
+            <strong>HD Road Service</strong>
+            <p>Between summers at the school district, I worked on the company website and helped employees troubleshoot laptops, printers and phones.</p>
+          </div>
+        </article>
+        <article>
+          <p class="role">Summers of 2022, 2023 and 2024</p>
+          <div>
+            <h3>IT &amp; Systems Administration Intern</h3>
+            <strong>Evergreen Park Community High School District 231</strong>
+            <p>Over three summers, I helped provision student iPads, configure Cisco switches and install wireless access points. When the district built new administrative offices, our team ran cabling and set up the devices staff would use there.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="archive" aria-labelledby="other">
+      <h2 id="other">Other projects<span>.</span></h2>
+      <ul>
+        <li>
+          <h3>Talking Ben</h3>
+          <span>Discord bot · 35,000+ users</span>
+          <div><a aria-label="Invite Talking Ben" href="https://discord.com/api/oauth2/authorize?client_id=954461518718709770&amp;permissions=277025770560&amp;scope=bot">Invite</a> <a aria-label="Support Talking Ben" href="https://discord.gg/DcdfXdSp7d">Support</a></div>
+        </li>
+        <li>
+          <h3>VATSIM Notifications</h3>
+          <span>Live air traffic control alerts</span>
+          <div><a aria-label="Invite VATSIM Notifications" href="https://discord.com/oauth2/authorize?client_id=1396856935541903503">Invite</a> <a aria-label="Support VATSIM Notifications" href="https://discord.gg/mwgwWNcKVs">Support</a></div>
+        </li>
+        <li>
+          <h3>Lopey.TV</h3>
+          <span>Video and text chat</span>
+          <div><a aria-label="Visit Lopey.TV" href="https://lopey.tv">Visit</a></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <audio id="backgroundMusic" src="audio/dk.mp3" loop preload="metadata"></audio>
+  <footer>
+    <a href="mailto:chris@im2slothy.com">Email me</a>
+    <a href="https://www.linkedin.com/in/chrisbennetttech/">LinkedIn</a>
+    <a href="https://github.com/Im2Slothy">GitHub</a>
+    <a href="./cs2/">CS2 Higher or Lower</a>
+    <a href="https://discord.gg/nfg2rhjPuu">Discord</a>
+    <a href="https://discord.gg/BKBMwmZ8hs">Bot community</a>
+    <a href="https://twitch.tv/Im2Slothy">Twitch</a>
+    <a href="https://twitter.com/Im2Slothy">X</a>
+    <a href="https://instagram.com/Im2Slothy">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCr9dwm6GrJF34s9Ortu_Rhg">YouTube</a>
+  </footer>
 </body>
 </html>

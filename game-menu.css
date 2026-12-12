@@ -1,0 +1,26 @@
+.return-links, .return-links a {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    font:15px Arial,sans-serif;
+    color:#f5f4f0;
+    text-decoration:none;
+}
+.return-links a { gap:9px }
+.return-links a:hover { color:#96bbff }
+.return-links img { width:36px; border-radius:50%; filter:grayscale(1) }
+body:has(> .return-links) {
+    background:#07080a;
+    color:#f5f4f0;
+}
+body > h1 {
+    font:normal clamp(36px,6vw,84px)/1 Georgia,serif;
+    letter-spacing:-.055em;
+    color:#f5f4f0;
+    text-shadow:none;
+    margin:20px auto;
+}
+@media(prefers-reduced-motion:reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important }
+}

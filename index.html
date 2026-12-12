@@ -1,144 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <link rel="shortcut icon" type="image/x-icon" href="https://im2slothy.github.io/Website/img/slothfoot.png"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slothy | Projects & Links</title>
-    <script src="https://use.fontawesome.com/releases/v5.0.8/js/all.js"></script>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <style>@view-transition { navigation: auto }</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chris Bennett / Im2Slothy — Developer</title>
+  <link rel="icon" href="img/slothfoot.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="music.css">
+  <script defer src="skyline.js"></script>
+  <script defer src="music.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="portfolio.html">Portfolio</a></li>
-                <li><a href="game.html">2D Shooter</a></li>
-                <li><a href="pilot.html">Pilot: Space Combat</a></li>
-                <li><a href="./cs2/">CS2 Higher or Lower</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section class="hero">
-            <p class="eyebrow">Projects, games, scripts, and links</p>
-            <h1>Slothy's Chill Zone</h1>
-            <p>Small builds, experiments, and places to find me online.</p>
-        </section>
-        <section class="links">
-            <div class="card">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <i class="fab fa-discord"></i>
-                        <h3>Discord</h3>
-                    </div>
-                    <div class="card-back">
-                        <p>Bots I've built and run.</p>
-                        <a href="https://discord.gg/BKBMwmZ8hs">Check it out</a>
-                    </div>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <i class="fab fa-twitch"></i>
-                        <h3>Twitch</h3>
-                    </div>
-                    <div class="card-back">
-                        <p>Streaming all the vibes. Come hang.</p>
-                        <a href="https://twitch.tv/Im2Slothy">Watch now</a>
-                    </div>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <i class="fab fa-github"></i>
-                        <h3>CFX Scripts</h3>
-                    </div>
-                    <div class="card-back">
-                        <p>Lua scripts built for the CFX framework (FiveM/RedM)</p>
-                        <a href="https://github.com/stars/Im2Slothy/lists/lua-fivem-redm-scripts">Explore</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="about">
-            <div class="about-text">
-                <h2>Who am I?</h2>
-                <p>I'm a Senior studying Information Systems and Data Science with a CS Minor.</p>
-                <p>I like building useful web projects, Discord tools, scripts, and little games that are fun to mess with.</p>
-                <a href="https://discord.com/invite/nfg2rhjPuu" class="button">Dive Deeper</a>
-            </div>
-            <div class="about-image">
-                <img src="/img/sloth.png" alt="Chillin' Sloth">
-            </div>
-        </section>
-        <section class="connect">
-            <h2>Socials</h2>
-            <div class="social-icons">
-                <a href="https://twitch.tv/Im2Slothy"><i class="fab fa-twitch"></i></a>
-                <a href="https://twitter.com/Im2Slothy"><i class="fab fa-twitter"></i></a>
-                <a href="https://github.com/Im2Slothy"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/Im2Slothy"><i class="fab fa-instagram"></i></a>
-                <a href="https://www.youtube.com/channel/UCr9dwm6GrJF34s9Ortu_Rhg"><i class="fab fa-youtube"></i></a>
-            </div>
-        </section>
-    </main>
-    <footer>
-        <div class="footer-content">
-            <div class="contact-info">
-                <h4>Contact</h4>
-                <p>Email: chrisbennett0528@gmail.com</p>
-            </div>
-            <div class="footer-logo">
-                <h2>Stay Slothy!</h2>
-            </div>
-            <div class="social-media-footer">
-                <h4>Follow</h4>
-                <div class="social-icons-footer">
-                    <a href="https://twitch.tv/Im2Slothy"><i class="fab fa-twitch"></i></a>
-                    <a href="https://twitter.com/Im2Slothy"><i class="fab fa-twitter"></i></a>
-                    <a href="https://github.com/Im2Slothy"><i class="fab fa-github"></i></a>
-                    <a href="https://instagram.com/Im2Slothy"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.youtube.com/channel/UCr9dwm6GrJF34s9Ortu_Rhg"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="copyright">
-            <p>&copy; 2026 Chris B. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Audio and Volume Control -->
-    <audio id="backgroundMusic" loop>
-        <source src="audio/dk.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
-    <div class="music-control">
-        <label for="volumeSlider">Volume:</label>
-        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5">
-    </div>
-    
-    <script>
-        const audio = document.getElementById('backgroundMusic');
-        const volumeSlider = document.getElementById('volumeSlider');
-
-        // Start music on user interaction (required for modern browsers)
-        document.addEventListener('click', () => {
-            if (audio.paused) {
-                audio.play().catch(error => console.log("Audio play failed:", error));
-            }
-        }, { once: true });
-
-        // Set initial volume
-        audio.volume = volumeSlider.value;
-
-        // Update volume when slider changes
-        volumeSlider.addEventListener('input', () => {
-            audio.volume = volumeSlider.value;
-        });
-    </script>
+  <header>
+    <a class="brand" href="index.html" aria-label="Im2Slothy home"><img src="img/sloth.png" alt="">Im2Slothy</a>
+    <nav aria-label="Main">
+      <a href="portfolio.html">Portfolio</a>
+      <a href="#games">Games</a>
+      <a href="mailto:chris@im2slothy.com">Contact</a>
+      <div class="player">
+        <button id="musicToggle" type="button" aria-label="Play Donkey Kong music" title="Play Donkey Kong music">
+          <svg aria-hidden="true" viewBox="0 0 28 24" width="28" height="24">
+            <path d="M2 10v4 M8 5v14 M14 2v20 M20 7v10 M26 10v4"/>
+          </svg>
+        </button>
+        <div class="level"><input aria-label="Music volume" type="range" id="volumeSlider" min="0" max="1" step=".01" value=".18"></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <canvas id="city" aria-hidden="true"></canvas>
+      <canvas id="routes" aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1>Chris<span>.</span></h1>
+        <p>I build software and work in IT. Online, I go by Slothy.</p>
+        <a class="work" href="portfolio.html">View my portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="notes">
+      <h2>What I do</h2>
+      <div>
+        <p>I'm Chris Bennett, a senior at Illinois State University studying Computer Information Systems. I repair computers, troubleshoot networks and write software.</p>
+        <p>I write scripts for <a href="portfolio.html">LS Reality RP</a> and run Vault-Tec Assistant, a Fallout RPG that lives in Discord.</p>
+        <p>My favorite part is getting systems to talk to each other. In LS Reality, you can sit behind the wheel and use a voice assistant I built to control the dashboard.</p>
+        <a href="portfolio.html#experience">Experience</a> &nbsp; <a href="https://github.com/Im2Slothy">GitHub ↗</a> &nbsp; <a href="https://github.com/stars/Im2Slothy/lists/lua-fivem-redm-scripts">CFX scripts ↗</a>
+      </div>
+      <h2 id="games">Play in your browser</h2>
+      <div class="games"><a href="game.html">2D Shooter ↗</a><a href="pilot.html">Pilot: Breakwater ↗</a><a href="./cs2/">CS2 Higher or Lower ↗</a></div>
+    </section>
+  </main>
+  <audio id="backgroundMusic" src="audio/dk.mp3" loop preload="metadata"></audio>
+  <footer>
+    <a href="mailto:chris@im2slothy.com">Email me</a>
+    <a href="https://www.linkedin.com/in/chrisbennetttech/">LinkedIn</a>
+    <a href="https://github.com/Im2Slothy">GitHub</a>
+    <a href="https://discord.gg/nfg2rhjPuu">Discord</a>
+    <a href="https://discord.gg/BKBMwmZ8hs">Bot community</a>
+    <a href="https://twitch.tv/Im2Slothy">Twitch</a>
+    <a href="https://twitter.com/Im2Slothy">X</a>
+    <a href="https://instagram.com/Im2Slothy">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCr9dwm6GrJF34s9Ortu_Rhg">YouTube</a>
+  </footer>
 </body>
 </html>

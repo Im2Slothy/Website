@@ -1,0 +1,41 @@
+.player { position:relative; display:flex; align-items:center }
+#musicToggle {
+    width:40px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    background:none;
+    border:0;
+    cursor:pointer;
+    color:#b4b6bc;
+    padding:0;
+}
+#musicToggle svg { stroke:currentColor; stroke-width:2; stroke-linecap:round }
+#musicToggle.playing { color:#92bbff }
+#musicToggle:hover { color:white }
+.level {
+    position:absolute;
+    top:100%;
+    right:0;
+    padding:8px 14px;
+    background:#14161b;
+    border:1px solid #30333a;
+    border-radius:30px;
+    visibility:hidden;
+    opacity:0;
+    transition:opacity .15s, visibility .15s;
+}
+.player:focus-within .level { visibility:visible; opacity:1 }
+@media (hover:hover) {
+    .player:hover .level { visibility:visible; opacity:1 }
+    .player:not(:hover):has(button:focus:not(:focus-visible)) .level { visibility:hidden; opacity:0 }
+}
+#volumeSlider { display:block; width:112px; height:22px; accent-color:#aacaff }
+@media(max-width:480px) {
+    header nav { gap:12px }
+    .brand { font-size:0; gap:0 }
+}
+@media(max-width:355px) {
+    header nav { gap:9px; font-size:13px }
+    #musicToggle { width:30px }
+}

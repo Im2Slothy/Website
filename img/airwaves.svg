@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 170" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="signal">
+      <stop stop-color="#668fcc" stop-opacity="0"/>
+      <stop offset=".18" stop-color="#8fbfff"/>
+      <stop offset=".46" stop-color="#799cde"/>
+      <stop offset=".76" stop-color="#a4ccff"/>
+      <stop offset="1" stop-color="#85aafa" stop-opacity="0"/>
+    </linearGradient>
+    <path id="wave" d="M0 85 Q50 66 98 85 T198 85 T298 85 C380 -42 396 194 520 85 S700 94 780 85 Q840 12 900 85 T1040 85"/>
+    <g id="band" stroke="url(#signal)" stroke-width=".8" fill="none">
+      <use href="#wave"/>
+      <use href="#wave" transform="translate(0 6) scale(1 .93)"/>
+      <use href="#wave" transform="translate(0 12) scale(1 .86)"/>
+      <use href="#wave" transform="translate(0 18) scale(1 .79)"/>
+      <use href="#wave" transform="translate(0 24) scale(1 .72)"/>
+      <use href="#wave" transform="translate(0 30) scale(1 .65)"/>
+      <use href="#wave" transform="translate(0 36) scale(1 .58)"/>
+      <use href="#wave" transform="translate(0 42) scale(1 .51)"/>
+    </g>
+    <g id="dial" fill="none" stroke="#b5d3ff">
+      <circle r="80" stroke-dasharray="1 5.28" stroke-width="5" opacity=".55"/>
+      <circle r="74" opacity=".25"/>
+    </g>
+  </defs>
+  <use href="#band" opacity=".8"/>
+  <use href="#band" transform="translate(0 170) scale(1 -1)" opacity=".42"/>
+  <use href="#dial" x="260" y="85"/>
+  <use href="#dial" x="780" y="85"/>
+</svg>
